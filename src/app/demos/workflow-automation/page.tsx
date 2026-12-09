@@ -72,26 +72,25 @@ export default function WorkflowAutomationDemoPage() {
   };
 
   return (
-    <div className="min-h-[80vh] bg-[#FAFAFA] pb-16">
+    <div className="min-h-[80vh] bg-slate-50 pb-16 dark:bg-[#0B0F19]">
       <DemoHeader
         title="Workflow Automation Engine"
         subtitle="Trigger a simulated client request to watch automatic routing, assignment, and confirmation."
       />
 
-      <div className="mx-auto mt-8 max-w-6xl px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto mt-8 w-full max-w-[1600px] px-4 sm:px-6 lg:px-10 xl:px-14">
         <div className="grid gap-6 lg:grid-cols-12">
-          {/* Trigger & Pipeline Visualizer */}
-          <div className="rounded-sm border border-zinc-200 bg-white p-6 lg:col-span-6">
+          <div className="rounded-[20px] border border-slate-200/80 bg-white p-6 shadow-soft-md lg:col-span-6 dark:border-slate-800 dark:bg-slate-900">
             <div className="flex items-center justify-between">
-              <h2 className="flex items-center gap-2 text-base font-bold text-zinc-950">
-                <Workflow className="h-4 w-4 text-zinc-950" />
+              <h2 className="flex items-center gap-2 font-heading text-base font-bold text-slate-900 dark:text-white">
+                <Workflow className="h-4 w-4 text-indigo-600 dark:text-indigo-400" />
                 Automated Pipeline
               </h2>
               <button
                 type="button"
                 disabled={running}
                 onClick={triggerAutomation}
-                className="inline-flex items-center gap-2 rounded-sm bg-[#111214] px-4 py-2 text-xs font-bold uppercase tracking-wider text-white transition-colors hover:bg-zinc-800 disabled:bg-zinc-400"
+                className="inline-flex cursor-pointer items-center gap-2 rounded-[12px] bg-orange-500 px-4 py-2 font-heading text-xs font-semibold text-white shadow-sm transition-colors hover:bg-orange-600 disabled:bg-orange-300"
               >
                 {running ? (
                   <>
@@ -114,28 +113,28 @@ export default function WorkflowAutomationDemoPage() {
                 return (
                   <div
                     key={label}
-                    className={`flex items-center justify-between rounded-sm border px-4 py-3.5 transition-all ${
+                    className={`flex items-center justify-between rounded-[12px] border px-4 py-3.5 transition-all ${
                       completed
-                        ? "border-emerald-200 bg-emerald-50/70"
-                        : "border-zinc-200 bg-zinc-50"
+                        ? "border-emerald-200 bg-emerald-50/70 dark:border-emerald-800/60 dark:bg-emerald-950/40"
+                        : "border-slate-200/70 bg-slate-50 dark:border-slate-700 dark:bg-slate-800/50"
                     }`}
                   >
                     <div className="flex items-center gap-3">
                       <span
-                        className={`flex h-6 w-6 items-center justify-center font-mono text-xs font-bold ${
+                        className={`flex h-6 w-6 items-center justify-center rounded-full font-mono text-xs font-bold ${
                           completed
-                            ? "bg-emerald-700 text-white"
-                            : "bg-zinc-200 text-zinc-700"
+                            ? "bg-emerald-600 text-white"
+                            : "bg-slate-200 text-slate-600 dark:bg-slate-700 dark:text-slate-300"
                         }`}
                       >
                         {currentStep}
                       </span>
-                      <span className="text-sm font-medium text-zinc-950">
+                      <span className="text-sm font-medium text-slate-900 dark:text-white">
                         {label}
                       </span>
                     </div>
                     {completed && (
-                      <CheckCircle2 className="h-4 w-4 text-emerald-700" />
+                      <CheckCircle2 className="h-4 w-4 text-emerald-500" />
                     )}
                   </div>
                 );
@@ -143,12 +142,11 @@ export default function WorkflowAutomationDemoPage() {
             </div>
           </div>
 
-          {/* Activity Audit Log */}
-          <div className="rounded-sm border border-zinc-200 bg-white p-6 lg:col-span-6">
-            <h2 className="text-base font-bold text-zinc-950">
+          <div className="rounded-[20px] border border-slate-200/80 bg-white p-6 shadow-soft-md lg:col-span-6 dark:border-slate-800 dark:bg-slate-900">
+            <h2 className="font-heading text-base font-bold text-slate-900 dark:text-white">
               Automation Activity Log
             </h2>
-            <p className="mt-1 text-xs text-zinc-500">
+            <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
               Every processed request is tracked with zero manual copy-paste.
             </p>
 
@@ -156,23 +154,21 @@ export default function WorkflowAutomationDemoPage() {
               {logs.map((entry) => (
                 <div
                   key={entry.id}
-                  className="rounded-sm border border-zinc-200 bg-zinc-50 p-4"
+                  className="rounded-[12px] border border-slate-200/70 bg-slate-50/70 p-4 dark:border-slate-700 dark:bg-slate-800/50"
                 >
                   <div className="flex items-center justify-between">
-                    <p className="text-sm font-semibold text-zinc-950">
+                    <p className="font-heading text-sm font-semibold text-slate-900 dark:text-white">
                       {entry.lead}
                     </p>
-                    <span className="border border-emerald-200 bg-emerald-50 px-2 py-0.5 font-mono text-[10px] font-medium uppercase text-emerald-800">
+                    <span className="rounded-full bg-emerald-50 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300">
                       {entry.status}
                     </span>
                   </div>
-                  <div className="mt-1.5 flex flex-wrap items-center justify-between gap-2 text-xs text-zinc-600">
+                  <div className="mt-1.5 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600 dark:text-slate-300">
                     <span>
                       Source: {entry.source} → Owner: {entry.assignedTo}
                     </span>
-                    <span className="font-mono text-[11px] text-zinc-400">
-                      {entry.timestamp}
-                    </span>
+                    <span className="text-slate-400">{entry.timestamp}</span>
                   </div>
                 </div>
               ))}

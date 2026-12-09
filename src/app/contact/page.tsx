@@ -12,17 +12,28 @@ export const metadata: Metadata = {
 
 export default function ContactPage() {
   return (
-    <>
-      <section className="bg-architectural-grid border-b border-zinc-200 bg-white py-16 sm:py-20">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-          <FadeIn className="max-w-2xl">
-            <p className="font-mono text-[11px] font-semibold uppercase tracking-widest text-zinc-500">
-              Contact Us
-            </p>
-            <h1 className="mt-2 text-3xl font-extrabold tracking-tight text-zinc-950 sm:text-5xl">
-              Let&apos;s Map Out a Practical Solution
-            </h1>
-            <p className="mt-4 text-base leading-relaxed text-zinc-600 sm:text-lg">
+    <div className="flex flex-col">
+      {/* Wide Split Hero */}
+      <section className="relative overflow-hidden bg-slate-50 py-16 lg:py-24 dark:bg-[#0B0F19]">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute left-1/3 top-1/2 h-[420px] w-[780px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-gradient-to-r from-indigo-500/10 via-orange-500/10 to-purple-500/10 blur-3xl"
+        />
+        <div className="relative z-10 mx-auto w-full max-w-[1600px] px-4 sm:px-6 lg:px-10 xl:px-14">
+          <FadeIn className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+            <div className="max-w-3xl">
+              <span className="mb-5 inline-flex items-center rounded-full border border-indigo-200/60 bg-indigo-50 px-3.5 py-1 font-heading text-xs font-medium tracking-wide text-indigo-700 sm:text-sm dark:border-indigo-800/60 dark:bg-indigo-950/60 dark:text-indigo-300">
+                Initiate Partnership
+              </span>
+              <h1 className="font-heading text-4xl font-extrabold leading-[1.08] tracking-tight text-slate-900 sm:text-5xl xl:text-6xl dark:text-white">
+                Let&apos;s Map Out a{" "}
+                <span className="bg-gradient-to-r from-indigo-600 to-orange-500 bg-clip-text text-transparent">
+                  Practical Solution
+                </span>
+                .
+              </h1>
+            </div>
+            <p className="max-w-md font-body text-base leading-relaxed text-slate-600 lg:text-right sm:text-lg dark:text-slate-300">
               Share what you are looking to build or automate. You will hear
               back directly from our founders.
             </p>
@@ -30,94 +41,87 @@ export default function ContactPage() {
         </div>
       </section>
 
-      <section className="py-12 sm:py-16">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-          <div className="grid gap-8 lg:grid-cols-12">
+      <section className="bg-white py-16 lg:py-20 dark:bg-[#0B0F19]">
+        <div className="mx-auto w-full max-w-[1600px] px-4 sm:px-6 lg:px-10 xl:px-14">
+          <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12 xl:gap-14">
             {/* Left Column: Friction-Free Inquiry Form */}
             <FadeIn className="lg:col-span-7">
               <ContactForm />
             </FadeIn>
 
             {/* Right Column: Direct Channels */}
-            <FadeIn delay={0.1} className="lg:col-span-5">
-              <div className="rounded-sm border border-zinc-200 bg-white p-6 sm:p-8">
-                <h2 className="text-lg font-bold text-zinc-950">
-                  Direct Channels
-                </h2>
-                <p className="mt-1 text-sm text-zinc-600">
-                  Prefer email or want to check our work directly?
-                </p>
-
-                <div className="mt-6 space-y-5">
-                  <div className="flex items-start gap-3.5">
-                    <div className="inline-flex h-10 w-10 shrink-0 items-center justify-center bg-[#111214] text-white">
-                      <Mail className="h-5 w-5" />
-                    </div>
-                    <div>
-                      <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-zinc-500">
-                        Direct Email
-                      </p>
-                      <a
-                        href={`mailto:${SITE_CONFIG.email}`}
-                        className="mt-0.5 block text-sm font-semibold text-zinc-950 hover:underline"
-                      >
-                        {SITE_CONFIG.email}
-                      </a>
-                    </div>
+            <FadeIn delay={0.1} className="space-y-6 lg:col-span-5">
+              <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-1">
+                <div className="space-y-3 rounded-[20px] border border-slate-200/80 bg-white p-6 shadow-soft-md dark:border-slate-800 dark:bg-slate-900">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-[12px] bg-indigo-50 text-indigo-600 dark:bg-indigo-950 dark:text-indigo-400">
+                    <Mail className="h-5 w-5" />
                   </div>
-
-                  <div className="flex items-start gap-3.5">
-                    <div className="inline-flex h-10 w-10 shrink-0 items-center justify-center border border-zinc-200 bg-zinc-50 text-zinc-800">
-                      <MapPin className="h-5 w-5" />
-                    </div>
-                    <div>
-                      <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-zinc-500">
-                        Operating Region
-                      </p>
-                      <p className="mt-0.5 text-sm font-semibold text-zinc-950">
-                        {SITE_CONFIG.location}
-                      </p>
-                    </div>
-                  </div>
-
-                  <div className="border-t border-zinc-100 pt-5">
-                    <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-zinc-500">
-                      Social Links
-                    </p>
-                    <div className="mt-3 flex items-center gap-3">
-                      <a
-                        href={SITE_CONFIG.linkedin}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-2 rounded-sm border border-zinc-300 px-3.5 py-2 text-xs font-semibold text-zinc-800 transition-colors hover:border-zinc-950 hover:bg-zinc-950 hover:text-white"
-                      >
-                        <Linkedin className="h-4 w-4" />
-                        LinkedIn
-                      </a>
-                      <a
-                        href={SITE_CONFIG.github}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-2 rounded-sm border border-zinc-300 px-3.5 py-2 text-xs font-semibold text-zinc-800 transition-colors hover:border-zinc-950 hover:bg-zinc-950 hover:text-white"
-                      >
-                        <Github className="h-4 w-4" />
-                        GitHub
-                      </a>
-                    </div>
-                  </div>
+                  <h2 className="font-heading text-lg font-bold text-slate-900 dark:text-white">
+                    Direct Email
+                  </h2>
+                  <a
+                    href={`mailto:${SITE_CONFIG.email}`}
+                    className="block font-body text-sm font-medium text-slate-600 hover:text-indigo-600 dark:text-slate-300 dark:hover:text-indigo-400"
+                  >
+                    {SITE_CONFIG.email}
+                  </a>
                 </div>
 
-                <div className="mt-7 flex items-start gap-3 border border-zinc-300 bg-zinc-50 p-4">
-                  <Clock className="mt-0.5 h-4 w-4 shrink-0 text-zinc-950" />
-                  <p className="text-xs font-medium leading-relaxed text-zinc-700">
-                    {SITE_CONFIG.responseNote}
+                <div className="space-y-3 rounded-[20px] border border-slate-200/80 bg-white p-6 shadow-soft-md dark:border-slate-800 dark:bg-slate-900">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-[12px] bg-orange-50 text-orange-500 dark:bg-orange-950">
+                    <MapPin className="h-5 w-5" />
+                  </div>
+                  <h2 className="font-heading text-lg font-bold text-slate-900 dark:text-white">
+                    Operating Region
+                  </h2>
+                  <p className="font-body text-sm text-slate-600 dark:text-slate-300">
+                    {SITE_CONFIG.location}
                   </p>
+                </div>
+              </div>
+
+              <div className="space-y-3 rounded-[20px] border border-slate-200/80 bg-white p-6 shadow-soft-md dark:border-slate-800 dark:bg-slate-900">
+                <div className="flex h-10 w-10 items-center justify-center rounded-[12px] bg-emerald-50 text-emerald-500 dark:bg-emerald-950">
+                  <Clock className="h-5 w-5" />
+                </div>
+                <h2 className="font-heading text-lg font-bold text-slate-900 dark:text-white">
+                  Founder Response Guarantee
+                </h2>
+                <p className="font-body text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+                  {SITE_CONFIG.responseNote}
+                </p>
+              </div>
+
+              {/* Social Links */}
+              <div className="pt-2">
+                <p className="mb-3 font-heading text-xs font-bold uppercase tracking-wider text-slate-400">
+                  Connect With Our Studio
+                </p>
+                <div className="flex items-center gap-3">
+                  <a
+                    href={SITE_CONFIG.linkedin}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 rounded-[12px] bg-slate-100 px-4 py-2.5 text-xs font-semibold text-slate-700 transition-colors hover:bg-indigo-600 hover:text-white dark:bg-slate-800 dark:text-slate-200"
+                  >
+                    <Linkedin className="h-4 w-4" />
+                    LinkedIn
+                  </a>
+                  <a
+                    href={SITE_CONFIG.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 rounded-[12px] bg-slate-100 px-4 py-2.5 text-xs font-semibold text-slate-700 transition-colors hover:bg-indigo-600 hover:text-white dark:bg-slate-800 dark:text-slate-200"
+                  >
+                    <Github className="h-4 w-4" />
+                    GitHub
+                  </a>
                 </div>
               </div>
             </FadeIn>
           </div>
         </div>
       </section>
-    </>
+    </div>
   );
 }

@@ -1,8 +1,56 @@
 @import "tailwindcss";
 
-@theme {
-  --font-sans: "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-heading: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --font-body: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+    --color-primary-50: #EEF2FF;
+    --color-primary-100: #E0E7FF;
+    --color-primary-200: #C7D2FE;
+    --color-primary-300: #A5B4FC;
+    --color-primary-400: #818CF8;
+    --color-primary-500: #6366F1;
+    --color-primary-600: #4F46E5;
+    --color-primary-700: #4338CA;
+    --color-primary-800: #3730A3;
+    --color-primary-900: #312E81;
+    --color-primary-950: #1E1B4B;
+
+    --color-accent-50: #FFF7ED;
+    --color-accent-100: #FFEDD5;
+    --color-accent-200: #FED7AA;
+    --color-accent-300: #FDBA74;
+    --color-accent-400: #FB923C;
+    --color-accent-500: #F97316;
+    --color-accent-600: #EA580C;
+  }
+}
+
+@utility font-heading {
+  font-family: var(--font-heading);
+}
+
+@utility font-body {
+  font-family: var(--font-body);
+}
+
+@utility shadow-soft-sm {
+  box-shadow: 0 1px 2px 0 rgba(15, 23, 42, 0.05);
+}
+
+@utility shadow-soft-md {
+  box-shadow: 0 4px 12px -2px rgba(15, 23, 42, 0.08), 0 2px 4px -2px rgba(15, 23, 42, 0.04);
+}
+
+@utility shadow-soft-lg {
+  box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 8px 10px -6px rgba(15, 23, 42, 0.04);
+}
+
+@utility shadow-soft-xl {
+  box-shadow: 0 20px 40px -10px rgba(15, 23, 42, 0.1), 0 10px 15px -10px rgba(15, 23, 42, 0.05);
 }
 
 html {
@@ -12,20 +60,10 @@ html {
 }
 
 body {
-  background-color: #fafafa;
-  color: #111214;
-  font-family: var(--font-sans);
+  font-family: var(--font-body);
 }
 
 ::selection {
-  background-color: #111214;
-  color: #ffffff;
-}
-
-/* Subtle architectural grid background matching the 4-quadrant geometric identity */
-.bg-architectural-grid {
-  background-image:
-    linear-gradient(to right, rgba(24, 24, 27, 0.045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(24, 24, 27, 0.045) 1px, transparent 1px);
-  background-size: 40px 40px;
+  background-color: #E0E7FF;
+  color: #312E81;
 }

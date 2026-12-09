@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { CheckCircle2, Send } from "lucide-react";
+import { AlertCircle, CheckCircle2, Send } from "lucide-react";
 
 interface FormData {
   fullName: string;
@@ -71,20 +71,25 @@ export function ContactForm() {
 
   if (submitted) {
     return (
-      <div className="rounded-sm border border-zinc-950 bg-white p-8">
-        <div className="inline-flex h-12 w-12 items-center justify-center bg-[#111214] text-white">
-          <CheckCircle2 className="h-6 w-6" />
-        </div>
-        <h2 className="mt-4 text-2xl font-bold text-zinc-950">
+      <div className="rounded-[24px] border border-emerald-200 bg-emerald-50 p-8 py-16 text-center shadow-soft-xl dark:border-emerald-800/60 dark:bg-emerald-950/60">
+        <CheckCircle2 className="mx-auto mb-4 h-16 w-16 text-emerald-500" />
+        <h2 className="mb-2 font-heading text-2xl font-bold text-slate-900 dark:text-white">
           Inquiry Received
         </h2>
-        <p className="mt-2 text-sm leading-relaxed text-zinc-600">
-          Thank you, <span className="font-semibold text-zinc-950">{form.fullName}</span>.
-          Our founders have received your inquiry for{" "}
-          <span className="font-semibold text-zinc-950">{form.businessName}</span> (
-          {form.service}) and will reply to{" "}
-          <span className="font-semibold text-zinc-950">{form.workEmail}</span> within 24
-          hours.
+        <p className="mx-auto mb-6 max-w-md font-body text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+          Thank you,{" "}
+          <span className="font-semibold text-indigo-600 dark:text-indigo-400">
+            {form.fullName}
+          </span>
+          . Our founders have received your inquiry for{" "}
+          <span className="font-semibold text-slate-900 dark:text-white">
+            {form.businessName}
+          </span>{" "}
+          ({form.service}) and will reply to{" "}
+          <span className="font-semibold text-slate-900 dark:text-white">
+            {form.workEmail}
+          </span>{" "}
+          within 24 hours.
         </p>
         <button
           type="button"
@@ -100,7 +105,7 @@ export function ContactForm() {
             });
             setErrors({});
           }}
-          className="mt-6 rounded-sm border border-zinc-300 bg-white px-4 py-2.5 text-xs font-bold uppercase tracking-wider text-zinc-900 transition-colors hover:border-zinc-950 hover:bg-zinc-50"
+          className="cursor-pointer rounded-[12px] border border-slate-200 bg-white px-5 py-2.5 font-heading text-sm font-semibold text-slate-800 shadow-soft-sm transition-colors hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
         >
           Send Another Inquiry
         </button>
@@ -112,15 +117,23 @@ export function ContactForm() {
     <form
       onSubmit={handleSubmit}
       noValidate
-      className="rounded-sm border border-zinc-200 bg-white p-6 sm:p-8"
+      className="rounded-[24px] border border-slate-200 bg-white p-8 shadow-soft-xl sm:p-10 dark:border-slate-800 dark:bg-slate-900"
     >
-      <div className="grid gap-5 sm:grid-cols-2">
+      <h2 className="mb-2 font-heading text-2xl font-extrabold text-slate-900 sm:text-3xl dark:text-white">
+        Project Discovery Brief
+      </h2>
+      <p className="mb-8 font-body text-sm text-slate-500 dark:text-slate-400">
+        Tell us what you want to build or automate. Direct response within 24
+        hours.
+      </p>
+
+      <div className="grid gap-6 sm:grid-cols-2">
         <div>
           <label
             htmlFor="fullName"
-            className="block text-xs font-bold uppercase tracking-wider text-zinc-800"
+            className="mb-2 block font-heading text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300"
           >
-            Full Name <span className="text-rose-600">*</span>
+            Full Name <span className="text-red-500">*</span>
           </label>
           <input
             id="fullName"
@@ -130,14 +143,15 @@ export function ContactForm() {
             value={form.fullName}
             onChange={(e) => setForm({ ...form, fullName: e.target.value })}
             placeholder="Alex Morgan"
-            className={`mt-1.5 w-full rounded-sm border px-3.5 py-2.5 text-sm text-zinc-950 focus:outline-none ${
+            className={`w-full rounded-[12px] border bg-slate-50 px-4 py-3 text-sm text-slate-900 transition-all focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:bg-slate-800 dark:text-white ${
               errors.fullName
-                ? "border-rose-400 focus:border-rose-600"
-                : "border-zinc-300 focus:border-zinc-950"
+                ? "border-red-500"
+                : "border-slate-200 dark:border-slate-700"
             }`}
           />
           {errors.fullName && (
-            <p className="mt-1 text-xs font-medium text-rose-600">
+            <p className="mt-1.5 flex items-center gap-1 text-xs text-red-500">
+              <AlertCircle className="h-3 w-3" />
               {errors.fullName}
             </p>
           )}
@@ -146,9 +160,9 @@ export function ContactForm() {
         <div>
           <label
             htmlFor="businessName"
-            className="block text-xs font-bold uppercase tracking-wider text-zinc-800"
+            className="mb-2 block font-heading text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300"
           >
-            Business Name <span className="text-rose-600">*</span>
+            Business Name <span className="text-red-500">*</span>
           </label>
           <input
             id="businessName"
@@ -158,14 +172,15 @@ export function ContactForm() {
             value={form.businessName}
             onChange={(e) => setForm({ ...form, businessName: e.target.value })}
             placeholder="Northstar Retail"
-            className={`mt-1.5 w-full rounded-sm border px-3.5 py-2.5 text-sm text-zinc-950 focus:outline-none ${
+            className={`w-full rounded-[12px] border bg-slate-50 px-4 py-3 text-sm text-slate-900 transition-all focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:bg-slate-800 dark:text-white ${
               errors.businessName
-                ? "border-rose-400 focus:border-rose-600"
-                : "border-zinc-300 focus:border-zinc-950"
+                ? "border-red-500"
+                : "border-slate-200 dark:border-slate-700"
             }`}
           />
           {errors.businessName && (
-            <p className="mt-1 text-xs font-medium text-rose-600">
+            <p className="mt-1.5 flex items-center gap-1 text-xs text-red-500">
+              <AlertCircle className="h-3 w-3" />
               {errors.businessName}
             </p>
           )}
@@ -174,9 +189,9 @@ export function ContactForm() {
         <div>
           <label
             htmlFor="workEmail"
-            className="block text-xs font-bold uppercase tracking-wider text-zinc-800"
+            className="mb-2 block font-heading text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300"
           >
-            Work Email <span className="text-rose-600">*</span>
+            Work Email <span className="text-red-500">*</span>
           </label>
           <input
             id="workEmail"
@@ -186,14 +201,15 @@ export function ContactForm() {
             value={form.workEmail}
             onChange={(e) => setForm({ ...form, workEmail: e.target.value })}
             placeholder="alex@company.com"
-            className={`mt-1.5 w-full rounded-sm border px-3.5 py-2.5 text-sm text-zinc-950 focus:outline-none ${
+            className={`w-full rounded-[12px] border bg-slate-50 px-4 py-3 text-sm text-slate-900 transition-all focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:bg-slate-800 dark:text-white ${
               errors.workEmail
-                ? "border-rose-400 focus:border-rose-600"
-                : "border-zinc-300 focus:border-zinc-950"
+                ? "border-red-500"
+                : "border-slate-200 dark:border-slate-700"
             }`}
           />
           {errors.workEmail && (
-            <p className="mt-1 text-xs font-medium text-rose-600">
+            <p className="mt-1.5 flex items-center gap-1 text-xs text-red-500">
+              <AlertCircle className="h-3 w-3" />
               {errors.workEmail}
             </p>
           )}
@@ -202,10 +218,10 @@ export function ContactForm() {
         <div>
           <label
             htmlFor="phone"
-            className="block text-xs font-bold uppercase tracking-wider text-zinc-800"
+            className="mb-2 block font-heading text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300"
           >
             Phone / WhatsApp{" "}
-            <span className="font-normal normal-case text-zinc-400">
+            <span className="font-normal normal-case text-slate-400">
               (Optional)
             </span>
           </label>
@@ -216,15 +232,15 @@ export function ContactForm() {
             value={form.phone}
             onChange={(e) => setForm({ ...form, phone: e.target.value })}
             placeholder="+91 98765 43210"
-            className="mt-1.5 w-full rounded-sm border border-zinc-300 px-3.5 py-2.5 text-sm text-zinc-950 focus:border-zinc-950 focus:outline-none"
+            className="w-full rounded-[12px] border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-900 transition-all focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
           />
         </div>
       </div>
 
-      <div className="mt-5">
+      <div className="mt-6">
         <label
           htmlFor="service"
-          className="block text-xs font-bold uppercase tracking-wider text-zinc-800"
+          className="mb-2 block font-heading text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300"
         >
           Service Needed
         </label>
@@ -233,7 +249,7 @@ export function ContactForm() {
           name="service"
           value={form.service}
           onChange={(e) => setForm({ ...form, service: e.target.value })}
-          className="mt-1.5 w-full rounded-sm border border-zinc-300 bg-white px-3.5 py-2.5 text-sm text-zinc-950 focus:border-zinc-950 focus:outline-none"
+          className="w-full cursor-pointer rounded-[12px] border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-900 transition-all focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
         >
           {SERVICE_OPTIONS.map((opt) => (
             <option key={opt} value={opt}>
@@ -243,12 +259,12 @@ export function ContactForm() {
         </select>
       </div>
 
-      <div className="mt-5">
+      <div className="mt-6">
         <label
           htmlFor="description"
-          className="block text-xs font-bold uppercase tracking-wider text-zinc-800"
+          className="mb-2 block font-heading text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300"
         >
-          Brief Project Description <span className="text-rose-600">*</span>
+          Brief Project Description <span className="text-red-500">*</span>
         </label>
         <textarea
           id="description"
@@ -258,14 +274,15 @@ export function ContactForm() {
           value={form.description}
           onChange={(e) => setForm({ ...form, description: e.target.value })}
           placeholder="Tell us about the manual process you want to fix or the tool you want to build..."
-          className={`mt-1.5 w-full rounded-sm border px-3.5 py-2.5 text-sm text-zinc-950 focus:outline-none ${
+          className={`w-full rounded-[12px] border bg-slate-50 px-4 py-3 text-sm text-slate-900 transition-all focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:bg-slate-800 dark:text-white ${
             errors.description
-              ? "border-rose-400 focus:border-rose-600"
-              : "border-zinc-300 focus:border-zinc-950"
+              ? "border-red-500"
+              : "border-slate-200 dark:border-slate-700"
           }`}
         />
         {errors.description && (
-          <p className="mt-1 text-xs font-medium text-rose-600">
+          <p className="mt-1.5 flex items-center gap-1 text-xs text-red-500">
+            <AlertCircle className="h-3 w-3" />
             {errors.description}
           </p>
         )}
@@ -273,10 +290,10 @@ export function ContactForm() {
 
       <button
         type="submit"
-        className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-sm bg-[#111214] px-6 py-3.5 text-xs font-bold uppercase tracking-wider text-white transition-colors hover:bg-zinc-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-zinc-950 focus-visible:ring-offset-2 sm:w-auto"
+        className="mt-6 inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-[12px] bg-indigo-600 px-7 py-3.5 font-heading text-base font-semibold text-white shadow-sm transition-all duration-200 hover:scale-[1.02] hover:bg-indigo-700 active:scale-[0.98]"
       >
         Send Inquiry
-        <Send className="h-3.5 w-3.5" />
+        <Send className="h-4 w-4" />
       </button>
     </form>
   );

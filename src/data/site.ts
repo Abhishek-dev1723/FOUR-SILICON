@@ -442,7 +442,7 @@ export const FOUNDERS: FounderProfile[] = [
     role: "Co-Founder & Technical Lead",
     bio: "Leads software architecture, full-stack web engineering, and practical AI and workflow automation systems. Focuses on building clean, maintainable tools that solve real bottlenecks without unnecessary complexity.",
     initials: "AV",
-    avatarBg: "bg-[#111214]",
+    avatarBg: "bg-indigo-600",
     github: "https://github.com/foursilicon",
     linkedin: "https://linkedin.com/in/arjun-verma-foursilicon",
   },
@@ -451,7 +451,7 @@ export const FOUNDERS: FounderProfile[] = [
     role: "Co-Founder & Business Operations Lead",
     bio: "Leads client discovery, product scoping, and agency partnerships from initial brief through launch. Ensures every project stays anchored to clear timelines, plain-English communication, and measurable business outcomes.",
     initials: "KS",
-    avatarBg: "bg-zinc-700",
+    avatarBg: "bg-slate-800",
     linkedin: "https://linkedin.com/in/kabir-sharma-foursilicon",
   },
 ];

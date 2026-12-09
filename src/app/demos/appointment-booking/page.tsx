@@ -66,25 +66,24 @@ export default function AppointmentBookingDemoPage() {
   };
 
   return (
-    <div className="min-h-[80vh] bg-[#FAFAFA] pb-16">
+    <div className="min-h-[80vh] bg-slate-50 pb-16 dark:bg-[#0B0F19]">
       <DemoHeader
         title="Appointment Booking Platform"
         subtitle="Book a slot below to preview self-serve scheduling and automated client reminders."
       />
 
-      <div className="mx-auto mt-8 max-w-6xl px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto mt-8 w-full max-w-[1600px] px-4 sm:px-6 lg:px-10 xl:px-14">
         <div className="grid gap-6 lg:grid-cols-12">
-          {/* Self-serve booking card */}
           <form
             onSubmit={handleBook}
-            className="rounded-sm border border-zinc-200 bg-white p-6 lg:col-span-7"
+            className="rounded-[20px] border border-slate-200/80 bg-white p-6 shadow-soft-md lg:col-span-7 dark:border-slate-800 dark:bg-slate-900"
           >
-            <h2 className="text-base font-bold text-zinc-950">
+            <h2 className="font-heading text-base font-bold text-slate-900 dark:text-white">
               Client Self-Serve Booking
             </h2>
 
             <div className="mt-5">
-              <label className="font-mono text-[11px] font-semibold uppercase tracking-wider text-zinc-500">
+              <label className="font-heading text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
                 1. Choose Service
               </label>
               <div className="mt-2 grid gap-2.5 sm:grid-cols-3">
@@ -93,20 +92,16 @@ export default function AppointmentBookingDemoPage() {
                     key={svc.id}
                     type="button"
                     onClick={() => setSelectedService(svc.id)}
-                    className={`rounded-sm border p-3 text-left transition-all ${
+                    className={`cursor-pointer rounded-[12px] border p-3 text-left transition-all ${
                       selectedService === svc.id
-                        ? "border-zinc-950 bg-zinc-950 text-white"
-                        : "border-zinc-200 hover:border-zinc-950"
+                        ? "border-indigo-600 bg-indigo-50/70 ring-1 ring-indigo-600 dark:bg-indigo-950/60"
+                        : "border-slate-200 hover:border-slate-300 dark:border-slate-700"
                     }`}
                   >
-                    <p className="text-sm font-semibold">{svc.name}</p>
-                    <p
-                      className={`mt-1 inline-flex items-center gap-1 font-mono text-[11px] ${
-                        selectedService === svc.id
-                          ? "text-zinc-300"
-                          : "text-zinc-500"
-                      }`}
-                    >
+                    <p className="font-heading text-sm font-semibold text-slate-900 dark:text-white">
+                      {svc.name}
+                    </p>
+                    <p className="mt-1 inline-flex items-center gap-1 text-xs text-slate-500 dark:text-slate-400">
                       <Clock className="h-3 w-3" />
                       {svc.duration}
                     </p>
@@ -116,7 +111,7 @@ export default function AppointmentBookingDemoPage() {
             </div>
 
             <div className="mt-6">
-              <label className="font-mono text-[11px] font-semibold uppercase tracking-wider text-zinc-500">
+              <label className="font-heading text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
                 2. Select Open Time Slot
               </label>
               <div className="mt-2 grid grid-cols-3 gap-2.5">
@@ -129,12 +124,12 @@ export default function AppointmentBookingDemoPage() {
                       type="button"
                       disabled={taken}
                       onClick={() => setSelectedSlot(slot)}
-                      className={`rounded-sm border py-2.5 font-mono text-xs font-semibold transition-all ${
+                      className={`cursor-pointer rounded-[12px] border py-2.5 font-mono text-xs font-semibold transition-all ${
                         taken
-                          ? "cursor-not-allowed border-zinc-100 bg-zinc-100 text-zinc-400 line-through"
+                          ? "cursor-not-allowed border-slate-100 bg-slate-100 text-slate-400 line-through dark:border-slate-800 dark:bg-slate-800"
                           : active
-                            ? "border-[#111214] bg-[#111214] text-white"
-                            : "border-zinc-200 bg-white text-zinc-800 hover:border-zinc-950"
+                            ? "border-indigo-600 bg-indigo-600 text-white"
+                            : "border-slate-200 bg-white text-slate-700 hover:border-indigo-300 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
                       }`}
                     >
                       {slot}
@@ -148,7 +143,7 @@ export default function AppointmentBookingDemoPage() {
               <div>
                 <label
                   htmlFor="demo-client-name"
-                  className="font-mono text-[11px] font-semibold uppercase tracking-wider text-zinc-500"
+                  className="font-heading text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400"
                 >
                   3. Client Name
                 </label>
@@ -159,17 +154,17 @@ export default function AppointmentBookingDemoPage() {
                   value={clientName}
                   onChange={(e) => setClientName(e.target.value)}
                   placeholder="e.g. Priya Nair"
-                  className="mt-2 w-full rounded-sm border border-zinc-300 px-3.5 py-2.5 text-sm text-zinc-950 focus:border-zinc-950 focus:outline-none"
+                  className="mt-2 w-full rounded-[12px] border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
                 />
               </div>
 
               <div className="flex items-end">
-                <label className="flex w-full cursor-pointer items-center gap-2.5 rounded-sm border border-zinc-200 bg-zinc-50 px-3.5 py-2.5 text-xs font-medium text-zinc-800">
+                <label className="flex w-full cursor-pointer items-center gap-2.5 rounded-[12px] border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-xs font-medium text-slate-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200">
                   <input
                     type="checkbox"
                     checked={sendReminder}
                     onChange={(e) => setSendReminder(e.target.checked)}
-                    className="h-4 w-4 border-zinc-300 accent-[#111214]"
+                    className="h-4 w-4 rounded border-slate-300 accent-indigo-600"
                   />
                   Auto-send 24h reminder
                 </label>
@@ -179,21 +174,20 @@ export default function AppointmentBookingDemoPage() {
             <button
               type="submit"
               disabled={!clientName.trim() || bookedSlots.includes(selectedSlot)}
-              className="mt-6 w-full rounded-sm bg-[#111214] py-3 text-xs font-bold uppercase tracking-wider text-white transition-colors hover:bg-zinc-800 disabled:cursor-not-allowed disabled:bg-zinc-200 disabled:text-zinc-400"
+              className="mt-6 w-full cursor-pointer rounded-[12px] bg-indigo-600 py-3 font-heading text-sm font-semibold text-white shadow-sm transition-colors hover:bg-indigo-700 disabled:cursor-not-allowed disabled:bg-slate-200 disabled:text-slate-400 dark:disabled:bg-slate-800"
             >
               Confirm Appointment ({selectedSlot})
             </button>
           </form>
 
-          {/* Staff Schedule View */}
-          <div className="rounded-sm border border-zinc-200 bg-white p-6 lg:col-span-5">
+          <div className="rounded-[20px] border border-slate-200/80 bg-white p-6 shadow-soft-md lg:col-span-5 dark:border-slate-800 dark:bg-slate-900">
             <div className="flex items-center justify-between">
-              <h2 className="flex items-center gap-2 text-base font-bold text-zinc-950">
-                <CalendarCheck2 className="h-4 w-4 text-zinc-950" />
+              <h2 className="flex items-center gap-2 font-heading text-base font-bold text-slate-900 dark:text-white">
+                <CalendarCheck2 className="h-4 w-4 text-indigo-600 dark:text-indigo-400" />
                 Live Staff Calendar
               </h2>
-              <span className="border border-zinc-200 bg-zinc-50 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-zinc-800">
-                {bookings.length} BOOKED
+              <span className="rounded-full bg-indigo-50 px-2.5 py-0.5 text-xs font-semibold text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300">
+                {bookings.length} booked
               </span>
             </div>
 
@@ -201,22 +195,22 @@ export default function AppointmentBookingDemoPage() {
               {bookings.map((booking) => (
                 <div
                   key={booking.id}
-                  className="rounded-sm border border-zinc-200 bg-zinc-50 p-4"
+                  className="rounded-[12px] border border-slate-200/70 bg-slate-50/70 p-4 dark:border-slate-700 dark:bg-slate-800/50"
                 >
                   <div className="flex items-center justify-between">
-                    <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-zinc-950">
-                      <User className="h-3.5 w-3.5 text-zinc-500" />
+                    <span className="inline-flex items-center gap-1.5 font-heading text-sm font-semibold text-slate-900 dark:text-white">
+                      <User className="h-3.5 w-3.5 text-slate-500" />
                       {booking.client}
                     </span>
-                    <span className="bg-[#111214] px-2 py-0.5 font-mono text-[11px] font-semibold text-white">
+                    <span className="rounded-full bg-indigo-50 px-2.5 py-0.5 font-mono text-xs font-semibold text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300">
                       {booking.slot}
                     </span>
                   </div>
-                  <p className="mt-1 text-xs text-zinc-600">
+                  <p className="mt-1 text-xs text-slate-600 dark:text-slate-300">
                     {booking.service}
                   </p>
                   {booking.reminderQueued && (
-                    <p className="mt-2 inline-flex items-center gap-1 font-mono text-[11px] font-medium text-emerald-700">
+                    <p className="mt-2 inline-flex items-center gap-1 text-[11px] font-medium text-emerald-600 dark:text-emerald-400">
                       <Bell className="h-3 w-3" />
                       24h automated reminder scheduled
                     </p>
