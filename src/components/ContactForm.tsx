@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { AlertCircle, CheckCircle2, Send } from "lucide-react";
+import { AlertCircle, CheckCircle2, Loader2, Send } from "lucide-react";
 
 interface FormData {
   fullName: string;
@@ -10,6 +10,7 @@ interface FormData {
   phone: string;
   service: string;
   description: string;
+  website: string;
 }
 
 interface FormErrors {
@@ -17,6 +18,7 @@ interface FormErrors {
   businessName?: string;
   workEmail?: string;
   description?: string;
+  service?: string;
 }
 
 const SERVICE_OPTIONS = [
@@ -35,10 +37,13 @@ export function ContactForm() {
     phone: "",
     service: SERVICE_OPTIONS[0],
     description: "",
+    website: "",
   });
 
   const [errors, setErrors] = useState<FormErrors>({});
-  const [submitted, setSubmitted] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [inquiryId, setInquiryId] = useState<string | null>(null);
 
   const validate = (): FormErrors => {
     const next: FormErrors = {};
@@ -61,21 +66,59 @@ export function ContactForm() {
     return next;
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    setSubmitError(null);
+
     const validationErrors = validate();
     setErrors(validationErrors);
     if (Object.keys(validationErrors).length > 0) return;
-    setSubmitted(true);
+
+    setIsSubmitting(true);
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(form),
+      });
+
+      const data = (await response.json().catch(() => ({}))) as {
+        ok?: boolean;
+        inquiryId?: string;
+        error?: string;
+        fieldErrors?: FormErrors;
+      };
+
+      if (!response.ok) {
+        if (data.fieldErrors) {
+          setErrors(data.fieldErrors);
+        }
+        setSubmitError(
+          data.error || "Unable to submit your inquiry right now. Please try again."
+        );
+        return;
+      }
+
+      setInquiryId(data.inquiryId || "RECEIVED");
+    } catch {
+      setSubmitError(
+        "Network error while sending your inquiry. Please try again or email us directly."
+      );
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
-  if (submitted) {
+  if (inquiryId) {
     return (
       <div className="rounded-[24px] border border-emerald-200 bg-emerald-50 p-8 py-16 text-center shadow-soft-xl dark:border-emerald-800/60 dark:bg-emerald-950/60">
         <CheckCircle2 className="mx-auto mb-4 h-16 w-16 text-emerald-500" />
         <h2 className="mb-2 font-heading text-2xl font-bold text-slate-900 dark:text-white">
           Inquiry Received
         </h2>
+        <p className="mb-3 font-mono text-xs font-semibold uppercase tracking-wider text-emerald-700 dark:text-emerald-300">
+          Reference: {inquiryId}
+        </p>
         <p className="mx-auto mb-6 max-w-md font-body text-sm leading-relaxed text-slate-600 dark:text-slate-300">
           Thank you,{" "}
           <span className="font-semibold text-indigo-600 dark:text-indigo-400">
@@ -94,7 +137,8 @@ export function ContactForm() {
         <button
           type="button"
           onClick={() => {
-            setSubmitted(false);
+            setInquiryId(null);
+            setSubmitError(null);
             setForm({
               fullName: "",
               businessName: "",
@@ -102,6 +146,7 @@ export function ContactForm() {
               phone: "",
               service: SERVICE_OPTIONS[0],
               description: "",
+              website: "",
             });
             setErrors({});
           }}
@@ -126,6 +171,30 @@ export function ContactForm() {
         Tell us what you want to build or automate. Direct response within 24
         hours.
       </p>
+
+      {submitError && (
+        <div
+          role="alert"
+          className="mb-6 flex items-center gap-2.5 rounded-[12px] border border-red-200 bg-red-50 px-4 py-3 text-sm font-medium text-red-700 dark:border-red-900/60 dark:bg-red-950/60 dark:text-red-300"
+        >
+          <AlertCircle className="h-4 w-4 shrink-0" />
+          <span>{submitError}</span>
+        </div>
+      )}
+
+      {/* Honeypot field hidden from users */}
+      <div className="hidden" aria-hidden="true">
+        <label htmlFor="website">Website</label>
+        <input
+          id="website"
+          name="website"
+          type="text"
+          tabIndex={-1}
+          autoComplete="off"
+          value={form.website}
+          onChange={(e) => setForm({ ...form, website: e.target.value })}
+        />
+      </div>
 
       <div className="grid gap-6 sm:grid-cols-2">
         <div>
@@ -290,10 +359,20 @@ export function ContactForm() {
 
       <button
         type="submit"
-        className="mt-6 inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-[12px] bg-indigo-600 px-7 py-3.5 font-heading text-base font-semibold text-white shadow-sm transition-all duration-200 hover:scale-[1.02] hover:bg-indigo-700 active:scale-[0.98]"
+        disabled={isSubmitting}
+        className="mt-6 inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-[12px] bg-indigo-600 px-7 py-3.5 font-heading text-base font-semibold text-white shadow-sm transition-all duration-200 hover:scale-[1.02] hover:bg-indigo-700 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-70"
       >
-        Send Inquiry
-        <Send className="h-4 w-4" />
+        {isSubmitting ? (
+          <>
+            <Loader2 className="h-4 w-4 animate-spin" />
+            Sending Inquiry...
+          </>
+        ) : (
+          <>
+            Send Inquiry
+            <Send className="h-4 w-4" />
+          </>
+        )}
       </button>
     </form>
   );
